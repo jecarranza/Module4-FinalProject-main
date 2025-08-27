@@ -1,0 +1,27 @@
+services:
+  redis:
+    image: redis:8.0.0-alpine
+    container_name: redis-finalM4
+    ports:
+      - "6379:6379"
+    volumes:
+      - "./Redis:/data"
+    restart: no
+
+  mysql:
+    image: mysql:8.0
+    container_name: mysql-finalM4
+    restart: no
+    environment:
+      MYSQL_DATABASE: 'test'
+      MYSQL_USER: 'default'
+      MYSQL_PASSWORD: 'password'
+      MYSQL_ROOT_PASSWORD: 'password'
+    ports:
+      - "3308:3306"
+    volumes:
+      - "./MySQL:/var/lib/mysql"
+
+volumes:
+  redis_data:
+  mysql_data:
